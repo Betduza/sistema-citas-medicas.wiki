@@ -1,0 +1,67 @@
+Proyecto
+
+Diagrama de flujo
+
+Este diagrama representa el funcionamiento general del sistema.
+Inicio
+  ↓
+[Iniciar sesión como administrador]
+  ↓
+¿Usuario y contraseña válidos?
+  ├── No → [Mostrar mensaje de error] → Fin
+  └── Sí
+        ↓
+   [Menú principal]
+        ↓
+[Seleccionar opción]
+  ├── Alta de doctor
+  │     ↓
+  │ [Ingresar ID, nombre, especialidad]
+  │     ↓
+  │ [Guardar en doctores.csv]
+  ├── Alta de paciente
+  │     ↓
+  │ [Ingresar ID, nombre]
+  │     ↓
+  │ [Guardar en pacientes.csv]
+  ├── Crear cita
+  │     ↓
+  │ [Seleccionar doctor y paciente]
+  │     ↓
+  │ [Ingresar fecha, hora, motivo]
+  │     ↓
+  │ [Guardar en citas.csv]
+  └── Ver citas
+        ↓
+     [Mostrar todas las citas]
+        ↓
+     [Volver al menú]
+
+  ↓
+[¿Salir?]
+  ├── No → Volver al menú
+  └── Sí → Fin
+
+
+
+Clases utilizadas
+
+Clase `Doctor`
+- ID, Nombre, Especialidad
+- Métodos: fromCSV, toCSV
+
+Clase `Paciente`
+- ID, Nombre
+- Métodos: fromCSV, toCSV
+
+Clase `Cita`
+- ID, Fecha/Hora, Motivo, Doctor, Paciente
+- Métodos: fromCSV, toCSV
+
+Clase `Usuario`
+- Usuario, Contraseña
+- Métodos: fromCSV, toCSV
+
+Clase `DB` (o `BaseDatos`)
+- Carga/guarda datos de archivos CSV.
+- Métodos: cargarUsuarios, guardarCitas, buscarPaciente, etc.
